@@ -1,0 +1,47 @@
+
+{% extends 'municipalityapp/base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+    <h2 class="mb-4 text-center">Register</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Username:</label>
+            <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+        </div>
+        <div class="mb-3">
+            <label>Password:</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+        </div>
+        
+        <input type="hidden" name="role" value="User">
+
+        
+      <label>District:</label><br>
+      <input type="text" name="district" required style="border-radius:5px;"><br><br>
+
+      <label>Area:</label>
+      <select name="area" required style="border-radius:5px;">
+        <option value="">-- Select Area --</option>
+        <option value="Area 1">Area 1</option>
+        <option value="Area 2">Area 2</option>
+        <option value="Area 3">Area 3</option>
+        <option value="Area 4">Area 4</option>
+      </select>
+
+      <label>Location:</label>
+      <input type="text" name="location" required style="border-radius:5px;"><br><br>
+
+
+        <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+
+    <p class="mt-3 text-center">Already have an account? 
+        <a href="{% url 'municipalityapp:login' %}">Login here</a>
+    </p>
+</div>
+{% endblock %} 
+
+

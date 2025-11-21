@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Complaint</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h2>Submit Complaint</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <label>Title:</label>
+  <input type="text" name="title" required><br><br>
+
+  <label>Description:</label>
+  <textarea name="description" required></textarea><br><br>
+
+  <label>Image (optional):</label>
+  <input type="file" name="image"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

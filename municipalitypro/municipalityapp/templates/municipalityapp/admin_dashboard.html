@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h2>Welcome, Admin {{ request.user.username }}</h2>
+
+<h3>All Complaints</h3>
+
+{% if complaints %}
+<table border="1" cellpadding="10">
+  <tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>User Area</th>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Assigned Worker</th>
+    <th>Admin Message</th>
+    <th>Actions</th>
+  </tr>
+  {% for c in complaints %}
+  <tr>
+    <td>{{ c.id }}</td>
+    <td>{{ c.user.username }}</td>
+    <td>{{ c.user.area }}</td>
+    <td>{{ c.title }}</td>
+    <td>{{ c.description }}</td>
+    <td>{{ c.status }}</td>
+    <td>{% if c.assigned_worker %}{{ c.assigned_worker.username }}{% else %}--{% endif %}</td>
+    <td>{{ c.admin_message }}</td>
+    <td>
+      <a href="{% url 'municipalityapp:assign_worker' c.id %}">Assign Worker</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No complaints yet.</p>
+{% endif %}
+</body>
+</html>

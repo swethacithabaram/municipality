@@ -1,0 +1,46 @@
+
+{% extends 'municipalityapp/base.html' %}
+{% load static %}
+{% block content %}
+<h2 style="color: white;">Assign Worker for Complaint #{{ complaint.id }}</h2>
+
+
+
+<p style="color: white;"><strong >Title:</strong> {{ complaint.title }}</p>
+<p style="color: white;"><strong>Description:</strong> {{ complaint.description }}</p>
+<p><strong>User:</strong> {{ complaint.user.username }}</p>
+<p><strong>User Area:</strong> {{ complaint.user.area }}</p>
+
+
+{% if complaint.image %}
+    <p style="color: white;"><strong>Image:</strong></p>
+    <img src="{{ complaint.image.url }}" alt="complaint image" width="300">
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Select Worker:</label>
+       <select name="worker" class="form-control" required>
+    {% for w in workers %}
+        <option value="{{ w.id }}">{{ w.username }} ({{ w.area }})</option>
+         {% empty %}
+        <option disabled>No workers in this area</option>
+
+       
+    {% endfor %}
+  
+</select>
+
+    </div>
+    <div class="mb-3">
+        <label>Admin Message:</label>
+        <textarea name="admin_message" class="form-control" placeholder="Optional message"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Assign</button>
+    <a href="{% url 'municipalityapp:dashboard' %}" class="btn btn-secondary">Back</a>
+</form>
+
+
+
+{% endblock %}

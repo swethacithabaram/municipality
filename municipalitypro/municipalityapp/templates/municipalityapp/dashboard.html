@@ -1,0 +1,56 @@
+
+{% extends 'municipalityapp/base.html' %}
+
+{% block content %}
+<h2 style="color: white;">Dashboard</h2>
+<p style="color: white;">Welcome, {{ user.username }}! Role: {{ user.role }}</p>
+
+{% if user.role == 'User' %}
+    <a href="{% url 'municipalityapp:complaint_create' %}" class="btn btn-success mb-3">Submit New Complaint</a>
+
+{% endif %}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Status</th>
+            <th>Assigned Worker</th>
+            <th>Admin Message</th>
+            {% if user.role == 'Admin' %}
+                <th>Action</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.description }}</td>
+            <td>
+                {% if c.image %}
+                    <img src="{{ c.image.url }}" alt="complaint image" width="100">
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>{{ c.status }}</td>
+            <td>{% if c.assigned_worker %}{{ c.assigned_worker.username }}{% else %}-{% endif %}</td>
+            <td>{{ c.admin_message|default:"-" }}</td>
+            {% if user.role == 'Admin' %}
+                <td>
+                   <a href="{% url 'municipalityapp:assign_worker' c.id %}" class="btn btn-success btn-sm">Assign Worker</a>
+
+                </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center">No complaints found</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

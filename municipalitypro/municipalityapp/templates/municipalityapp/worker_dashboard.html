@@ -1,0 +1,62 @@
+<!-- {% load static %} -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Worker Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <h2>Welcome, {{ request.user.username }} ({{ request.user.area }})</h2>
+  <h3>Assigned Complaints</h3>
+
+  {% if complaints %}
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Image</th>
+      </tr>
+      {% for c in complaints %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.title }}</td>
+        <td>{{ c.description }}</td>
+        <td>{{ c.status }}</td>
+        <td>
+          {% if c.image %}
+            <img src="{{ c.image.url }}" width="100">
+          {% else %}
+            No Image
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No complaints assigned yet.</p>
+  {% endif %}
+</body>
+</html> -->
+
+
+{% load static %}
+<h2>Welcome, {{ request.user.username }} ({{ request.user.area }})</h2>
+
+<h3>Assigned Complaints</h3>
+
+{% if complaints %}
+    <ul>
+    {% for c in complaints %}
+        <li>
+            {{ c.title }} - {{ c.status }} 
+            <a href="{% url 'municipalityapp:worker_finish' c.id %}">Submit Finished Work</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No complaints assigned yet.</p>
+{% endif %}
+
